@@ -1,115 +1,126 @@
 # LAN Persist
 
-**开着的局域网存档，在你退出后继续运行；你随时能回到它。**
+**Your LAN world keeps running after you leave — and you can always come back to it.**
 
-一个 Minecraft **26.3 Fabric** 客户端 mod。原版"对局域网开放"的流程一行没改，只是多了三件事：
-让主机离开世界时服务器继续跑、在标题界面显示一个能看状态的入口、让你点存档或服务器列表就能回到这个
-还在运行的存档。
+A client-side **Minecraft 26.3 Fabric** mod. The vanilla "Open to LAN" flow is untouched; the mod adds
+three things: the host can leave while the server keeps running, the title screen shows a status chip,
+and clicking the world in the singleplayer list (or the server in the multiplayer list) rejoins the
+server that is still running.
 
-## 功能
+**中文文档：[README.cn.md](README.cn.md)**
 
-- **退出但保持服务器运行**：暂停菜单里多一个按钮（只在已对局域网开放时出现）。点了你回到标题界面，
-  局域网服务器继续运行，朋友不受影响。
-- **标题界面状态 Chip**：左下角一个小绿点 + 端口号。点它切到状态页（和"设置"一样的半透明背景），
-  显示世界名、端口、在线人数，并有"停止运行"按钮。
-- **三种方式回到存档**：点单人游戏列表里的这个世界、点多人游戏列表里这个局域网服务器、或直接连接
-  `127.0.0.1:端口`。回来时自动恢复**主机身份和 OP**，背包、位置、权限都还在。
+## Features
 
-## 环境要求
+- **Quit & Keep Server Running** — one extra button in the pause menu, only shown while the world is
+  open to LAN. Click it and you return to the title screen; the LAN server keeps running and your
+  friends stay connected.
+- **Status chip on the title screen** — a small green dot plus the port in the bottom-left corner.
+  Clicking it opens a status page (same dimmed background as the vanilla options screen) with the
+  world name, port, player count and a **Stop server** button.
+- **Three ways back** — click the world in the singleplayer list, click the LAN entry in the
+  multiplayer list, or connect to `127.0.0.1:<port>` directly. When you come back you are the host
+  again and get operator permissions, with your inventory and position intact.
 
-| 项目 | 要求 |
+## Requirements
+
+| | |
 | --- | --- |
 | Minecraft | 26.3 |
-| 模组加载器 | Fabric Loader ≥ 0.19.0 |
+| Mod loader | Fabric Loader ≥ 0.19.0 |
 | Java | 25 |
 
-**只有主机需要装。** 这个 mod 完全是客户端行为，不给世界添加任何内容，朋友用原版客户端即可加入；
-他们只需要和你同一游戏版本、同一套整合包 mod（联机本身的常规要求）。
+**Only the host needs the mod.** It is purely client-side and adds nothing to the world, so friends
+can join with an unmodded client. They only need the same Minecraft version and the same set of mods
+as the world — the usual requirements for playing together.
 
-## 安装
+## Install
 
-把 `lanpersist-<version>.jar` 放进 `.minecraft/mods/`（整合包的话放进对应版本的 `mods/`）。
-需要 Fabric API 吗？**不需要**。
+Drop `lanpersist-<version>.jar` into `.minecraft/mods/` (or the `mods` folder of the pack you play).
+Fabric API is **not** required.
 
-## 用法
+## Usage
 
-1. 进存档，按原版方式开局域网：暂停菜单 → 世界选项 → 局域网 开 → 应用。
-2. 暂停菜单里，"保存并回到标题画面"下面会出现 **"退出但保持服务器运行"**，点它。
-3. 回到标题界面，左下角出现绿点 Chip；朋友继续在线。
-4. 想回来：点存档 / 点服务器列表里的这个服务器 / 直连端口。
-5. 想停服：Chip → 停止运行，或者直接关游戏（都会先存档再停服）。
+1. Open a world and open it to LAN the vanilla way: pause menu → World Options → LAN → Apply.
+2. A **Quit & Keep Server Running** button appears under "Save and Quit to Title" in the pause menu.
+3. You are back at the title screen and the green chip appears in the bottom-left corner; friends
+   stay online.
+4. To come back: click the world in the singleplayer list, click the LAN server in the multiplayer
+   list, or connect to the port directly.
+5. To stop the server: chip → Stop server, or just close the game (both save and stop the server).
 
-## 需要知道的
+## Good to know
 
-- **没人在线时世界会暂停**，这是原版局域网的行为，有人加入自动恢复。
-- **回连后再次"保存并退出"不会停服**，只是回到后台运行（这就是本 mod 的用途）。要真正停止请用 Chip。
-- 服务器运行期间去打开**另一个**世界会先弹确认，并先停掉当前局域网服务器——同时跑两个内置服务器会让
-  Xaero 之类的 mod 直接崩溃。
-- **主机回连后会自动获得 OP**，这样你才能改局域网设置；OP 会写入存档的 `ops.json`。不想要就在游戏里
-  `/deop 你的名字`（下次回连会再给一次）。
-- 只做了 26.3。别的版本不保证能用。
+- **The world pauses while nobody is online**, which is vanilla LAN behaviour. It resumes as soon as
+  someone joins.
+- **Quitting again after rejoining does not stop the server**, it just goes back to running in the
+  background — that is the point of this mod. Use the chip to stop it for real.
+- Opening a **different** world while the server is running asks for confirmation first and stops the
+  running server, because two integrated servers at once makes mods such as Xaero's crash.
+- **The host is granted operator permissions on rejoining** so LAN settings, game mode and commands
+  can be changed again. This is written to the world's `ops.json`; use `/deop <name>` if you do not
+  want it (it is granted again on the next rejoin).
+- Only 26.3 is supported.
 
-## 工作原理
+## How it works
 
-| Mixin | 作用 |
+| Mixin | Purpose |
 | --- | --- |
-| `MinecraftMixin` | 点按钮后，在原版 `disconnect` 开头把内置服务器交给 mod 保管，原版只清理客户端，不会停服 |
-| `ServerCommonPacketListenerImplMixin` | 26.3 在"单人世界主人登出"时会自己停服；只在我们要求保持运行时跳过 |
-| `WorldOpenFlowsMixin` / `ConnectScreenMixin` | 点存档、点自己的局域网服务器时改为回连 |
-| `MinecraftAccessor` | 回连时把本地连接和服务器引用交还客户端，恢复主机身份 |
-| `PauseScreenMixin` / `TitleScreenMixin` / `LanChipButton` | 暂停菜单按钮、标题界面 Chip、状态页 |
-| `DirectoryLockMixin` | 让单人选世界列表不把运行中的世界丢掉（见下） |
-| `CarpetServerMixin` + `CarpetCompat` | 可选，装了 Carpet 时使用 |
+| `MinecraftMixin` | Intercepts the vanilla `disconnect` at HEAD and takes over the integrated server, so vanilla only tears down the client and never halts the server |
+| `ServerCommonPacketListenerImplMixin` | 26.3 stops the integrated server when the singleplayer owner logs out; skipped only while we keep the server running |
+| `WorldOpenFlowsMixin` / `ConnectScreenMixin` | Redirect clicking the world / your own LAN server to the rejoin path |
+| `MinecraftAccessor` | Hands the local connection and the server reference back to the client on rejoin, restoring the host role |
+| `PauseScreenMixin` / `TitleScreenMixin` / `LanChipButton` / `LanStatusScreen` | Pause menu button, title screen chip, status page |
+| `DirectoryLockMixin` | Keeps the running world in the singleplayer list (see below) |
+| `CarpetServerMixin` + `CarpetCompat` | Optional, only when Carpet is installed |
 
-几个不那么直观的点：
+The less obvious parts:
 
-- **回连走内存通道**，不是 TCP 回环。走回环时服务器端的 mod 会把你当成远程客户端，Carpet、
-  Forge Config API Port、ViaVersion 等都会在这个场景下报错；内存通道就是原版单人进存档的那条路。
-- **世界不会从列表消失**：原版 `LevelStorageSource.loadLevelSummaries` 对每个世界调用
-  `DirectoryLock.isLocked`，同进程已持有该锁时会抛 `OverlappingFileLockException`，原版捕获后
-  直接把这个世界从结果里丢掉。`DirectoryLockMixin` 对运行中的世界返回"未锁定"，条目就正常显示。
-- **Carpet 的服务端状态会被重建**：Carpet 认为"客户端断开 = 服务器关闭"就清掉自己的脚本服务器，
-  这在原版永远成立。服务器留存时 mod 会在脱离后（1/3/8/15 秒各一次）以及每次回连前检查并重建，
-  这样你自己回连、或者朋友在你离开期间加入都不会撞上空指针。
+- **Rejoining uses the in-process memory channel**, not a TCP loopback connection. Over loopback the
+  server-side mods treat the host as a remote client, and Carpet, Forge Config API Port and
+  ViaVersion all fail in that scenario. The memory channel is exactly how vanilla connects the host
+  to a freshly started singleplayer world.
+- **The world no longer disappears from the list.** Vanilla `LevelStorageSource.loadLevelSummaries`
+  calls `DirectoryLock.isLocked` for every world; while the same process already holds that lock the
+  call throws `OverlappingFileLockException`, and vanilla catches it returning `null`, which drops
+  the world from the list. `DirectoryLockMixin` reports the running world as unlocked so the entry
+  renders normally, and the click is handled by `WorldOpenFlowsMixin` instead.
+- **Carpet's server state is rebuilt.** Carpet treats "the client disconnected" as "the server
+  closed" and clears its script server, which is always correct in vanilla. While our server keeps
+  running, the mod checks and rebuilds it after detaching (at 1, 3, 8 and 15 seconds) and again
+  before every rejoin, so neither your own rejoin nor a friend joining while you are away hits the
+  null pointer.
 
-## 构建
+## Build
 
-需要 JDK 25（Fabric Loom 之类的工具链都不需要，26.3 的 jar 未混淆，直接 javac）：
+Needs JDK 25. No build tool (no Loom/Gradle) is required: the 26.3 jar is unobfuscated, so the mod is
+compiled with plain `javac` against the installed game jar.
 
 ```powershell
-# 默认从 G:\Minecraft\.minecraft 读取 26.3-Fabric 0.20.1
+# defaults to G:\Minecraft\.minecraft and the profile "26.3-Fabric 0.20.1"
 .\build.ps1
 
-# 其他位置
+# somewhere else
 .\build.ps1 -GameRoot 'C:\Users\me\AppData\Roaming\.minecraft' -ProfileDirName '26.3-Fabric 0.20.1' -JdkHome 'C:\Java\jdk-25'
 ```
 
-JDK 放在 `tools\jdk-*` 下会被自动找到。若能在已安装的版本里找到 `fabric-carpet-*.jar`，会一并编译
-Carpet 兼容补丁；找不到就跳过（mod 本体仍可用）。
+A JDK placed under `tools\jdk-*` is picked up automatically. If a `fabric-carpet-*.jar` is found in an
+installed profile, the Carpet compatibility mixin is compiled and shipped too; otherwise it is skipped
+and the mod still works.
 
-## 自动化测试
+## Automated test
 
-`run-selftest.ps1` 会在一个独立的游戏目录里启动真实客户端，自动跑完整流程（原版退出照旧停服 →
-开局域网 → 脱离 → Chip 与状态页 → 三条回连路径 → 再次离开 → 停止并存档），结果写进
-`testgame\selftest-report.txt`。
+`run-selftest.ps1` starts a real client in a throwaway game directory and drives the whole flow (vanilla
+quit still stops the server → open to LAN → detach → chip and status page → all three rejoin paths →
+leave again → stop and save). The result is written to `testgame\selftest-report.txt`.
 
 ```powershell
-.\run-selftest.ps1                                        # 原版环境
-.\run-selftest.ps1 -Profile 'XPlus PerioTable Modpack (Fabric)' -UseProfileMods -World '新的世界'   # 整合包
+.\run-selftest.ps1                                        # vanilla environment
+.\run-selftest.ps1 -Profile 'XPlus PerioTable Modpack (Fabric)' -UseProfileMods -World '新的世界'
 ```
 
-自测用的 `lanpersist-selftest-*.jar` **不要**装进正常游戏。
+The `lanpersist-selftest-*.jar` produced by the build is for this harness only — do not install it in a
+normal game.
 
 ## License
 
 [MIT](LICENSE)
-
----
-
-## English summary
-
-A client-side Fabric mod for Minecraft 26.3 that keeps an already published LAN world alive after the
-host leaves. The vanilla "Open to LAN" flow is untouched; the mod only adds a *Quit & Keep Server
-Running* button while LAN is open, a status chip on the title screen, and rejoin support (singleplayer
-list, multiplayer list, or direct connect) that hands the host role and operator permissions back.
-Only the host needs the mod.
