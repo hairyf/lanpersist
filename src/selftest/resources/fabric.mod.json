@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "lanpersist_selftest",
+  "version": "1.0.0",
+  "name": "LAN Persist Self Test",
+  "description": "Automated end-to-end test for LAN Persist. Inert unless the game is started with -Dlanpersist.selftest=<dir>.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.lanpersist.selftest.SelfTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "26.3",
+    "lanpersist": "*",
+    "java": ">=25"
+  }
+}

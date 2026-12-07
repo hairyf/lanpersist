@@ -1,0 +1,18 @@
+{
+  "lanpersist.button.keep_running": "退出但保持服务器运行",
+  "lanpersist.button.keep_running.tooltip": "你回到标题界面，局域网服务器继续运行；之后点单人存档或多人游戏里的该服务器即可回来",
+  "lanpersist.chip.running": "局域网 %s",
+  "lanpersist.popup.title": "局域网服务器运行中",
+  "lanpersist.popup.world": "世界：%s",
+  "lanpersist.popup.port": "端口：%s",
+  "lanpersist.popup.players": "在线玩家：%s",
+  "lanpersist.popup.hint": "点单人存档里的这个世界，或多人游戏里的这个局域网服务器，就能回到这里。关闭游戏会自动保存并停止服务器。",
+  "lanpersist.popup.stop": "停止运行",
+  "lanpersist.confirm.stop.title": "停止局域网服务器",
+  "lanpersist.confirm.stop.message": "服务器会保存世界并关闭，在线玩家将被断开。",
+  "lanpersist.confirm.stop.yes": "停止",
+  "lanpersist.message.stopping": "正在保存并停止局域网服务器…",
+  "lanpersist.confirm.switch.title": "局域网服务器仍在运行",
+  "lanpersist.confirm.switch.message": "要打开另一个世界，需要先停止当前正在运行的局域网服务器，在线玩家会被断开。",
+  "lanpersist.confirm.switch.yes": "停止并打开"
+}

@@ -1,0 +1,61 @@
+=== LAN Persist self-test (existing world: false) ===
+[ok]   client finished loading
+creating world 'lanpersist-selftest'
+[ok]   entered the world
+[ok]   server thread is running
+[ok]   no keep-running button before LAN is opened
+[ok]   published LAN on port 25599
+[ok]   server has the host online
+[ok]   keep-running button present after LAN is opened
+leaving the world through the vanilla quit path
+[ok]   vanilla quit returned to the title screen
+[ok]   vanilla quit stopped the server
+[ok]   mod holds no server after a vanilla quit
+[ok]   reopened the world
+[ok]   published LAN again
+[ok]   server has the host online again
+leaving the world through the detach path
+[ok]   client returned to title screen
+[ok]   mod holds the detached server
+[ok]   client no longer owns the server
+[ok]   server thread still alive
+[ok]   host was removed from the server
+while empty: isPaused=true, ticks 6 -> 6 (vanilla behaviour is to pause with nobody online)
+singleplayer list sees 1 world(s)
+  id=lanpersist-selftest name=LAN Persist SelfTest locked=false compatible=true kind=LevelSummary
+[ok]   detached world is still listed in the singleplayer list
+[ok]   title screen shows the chip
+[ok]   chip opens the status page
+rejoining through the local channel
+[ok]   host rejoined
+[ok]   rejoin used the in-process channel
+[ok]   server sees exactly one player
+[ok]   host is online under the same name (TestHost)
+[ok]   host keeps the same UUID
+[ok]   client owns the server again after rejoining
+[ok]   host is operator after rejoining
+[ok]   client left after the first rejoin
+[ok]   server still alive after the host left after the first rejoin
+[ok]   server is empty after the host left after the first rejoin
+[ok]   client handed the server back after left after the first rejoin
+clicking the world in the singleplayer list
+[ok]   world list click rejoined
+[ok]   server sees the host again
+[ok]   client owns the server again after the world list click
+[ok]   client left after the world list click
+[ok]   server still alive after the host left after the world list click
+[ok]   server is empty after the host left after the world list click
+[ok]   client handed the server back after left after the world list click
+clicking the LAN entry in the multiplayer list
+[ok]   server list click rejoined
+[ok]   server list click used the in-process channel
+[ok]   server sees the host after the server list click
+[ok]   client left after the server list click
+[ok]   server still alive after the host left after the server list click
+[ok]   server is empty after the host left after the server list click
+[ok]   client handed the server back after left after the server list click
+[ok]   server shut down after stop
+[ok]   mod released the server
+[ok]   world was saved
+=== result: PASS ===
+

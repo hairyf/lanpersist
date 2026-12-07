@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lanpersist.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MinecraftMixin",
+    "MinecraftAccessor",
+    "PauseScreenMixin",
+    "TitleScreenMixin",
+    "ServerCommonPacketListenerImplMixin",
+    "WorldOpenFlowsMixin",
+    "ConnectScreenMixin",
+    "DirectoryLockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

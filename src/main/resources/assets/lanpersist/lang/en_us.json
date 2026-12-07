@@ -1,0 +1,18 @@
+{
+  "lanpersist.button.keep_running": "Quit & Keep Server Running",
+  "lanpersist.button.keep_running.tooltip": "You return to the title screen and the LAN server keeps running; click the world in the singleplayer list or the LAN entry in the multiplayer list to come back",
+  "lanpersist.chip.running": "LAN %s",
+  "lanpersist.popup.title": "LAN server running",
+  "lanpersist.popup.world": "World: %s",
+  "lanpersist.popup.port": "Port: %s",
+  "lanpersist.popup.players": "Players online: %s",
+  "lanpersist.popup.hint": "Click this world in the singleplayer list, or this LAN server in the multiplayer list, to come back. Closing the game saves and stops the server.",
+  "lanpersist.popup.stop": "Stop server",
+  "lanpersist.confirm.stop.title": "Stop LAN server",
+  "lanpersist.confirm.stop.message": "The server will save the world and shut down. Players online will be disconnected.",
+  "lanpersist.confirm.stop.yes": "Stop",
+  "lanpersist.message.stopping": "Saving and stopping the LAN server...",
+  "lanpersist.confirm.switch.title": "LAN server still running",
+  "lanpersist.confirm.switch.message": "Opening another world means stopping the LAN server that is running now. Players online will be disconnected.",
+  "lanpersist.confirm.switch.yes": "Stop and open"
+}

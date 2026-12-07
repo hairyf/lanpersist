@@ -1,0 +1,20 @@
+# build output
+build/
+dist/
+
+# local test harness output
+testgame/
+logs/
+*.log
+*.log.err
+java.args
+
+# tooling downloaded by the build scripts (JDK, decompiler)
+tools/
+
+# decompiled third-party code - never published
+decomp/
+
+# OS noise
+.DS_Store
+Thumbs.db
